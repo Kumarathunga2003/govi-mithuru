@@ -13,6 +13,7 @@ from fastapi import FastAPI, Header, HTTPException, Query, UploadFile
 from pydantic import BaseModel, Field
 
 from app import db, forecasting, revenue
+from app.market_insights import recommend_selling_market
 
 DISCLAIMER = (
     "Advisory estimates only. Forecasts are not guaranteed prices or profits. "
@@ -166,7 +167,9 @@ def selling_comparison(body: ComparisonRequest):
             }
         )
     try:
-        result = revenue.compare_markets(body.quantity_kg, options)
+        # Use Member 1's recommendation layer, which in turn reuses
+        # revenue.compare_markets() as the single source of proceeds arithmetic.
+        insight = recommend_selling_market(body.quantity_kg, options)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
 
@@ -175,7 +178,9 @@ def selling_comparison(body: ComparisonRequest):
         "quantity_kg": body.quantity_kg,
         "forecast_day": body.forecast_day,
         "model": body.model,
-        **result,
+        # Keep best_market for backward compatibility with existing clients.
+        "best_market": insight["recommended_market"],
+        **insight,
         "disclaimer": DISCLAIMER,
     }
 
