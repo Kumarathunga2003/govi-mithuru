@@ -132,7 +132,7 @@ The submission guidelines permit frontend and backend code in a single repositor
 | 4 | Zaid | Backend API and selling-proceeds calculations |
 | 5 | Thisul Dilmith | Streamlit frontend and farmer user experience |
 | 6 | Lakshitha Buhanayake | Software testing and quality assurance |
-| 7 | Chathumini Hansika | Data preprocessing, model evaluation and project documentation |
+| 7 | Czhathumini Hansika | Data preprocessing, model evaluation and project documentation |
 
 Confirm the official spelling of each member's name against the team's approved records before final submission.
 
@@ -148,6 +148,15 @@ Confirm the official spelling of each member's name against the team's approved 
 ## Submission documents
 
 All submission documentation is stored in [`Documents/`](Documents/). Start with [`Documents/00_Submission_Checklist.docx`](Documents/00_Submission_Checklist.docx), which maps the files to the final-submission guidelines. The mandatory implemented database ER diagram is [`Documents/04_ER_Diagram.docx`](Documents/04_ER_Diagram.docx); original report diagrams are retained in [`Documents/diagrams/`](Documents/diagrams/).
+| No. | Name |
+|---|---|
+| 1 | Gaweesha Bhagyajith Kumarathunga |
+| 2 | Lasitha Prabashwara |
+| 3 | Chathumini Hansika |
+| 4 | Thisul Dilmith |
+| 5 | Chathula Godage |
+| 6 | Lakshitha Buhanayake |
+| 7 | M.T.S Amaan |
 
 **Main GitHub repository:** https://github.com/Kumarathunga2003/govi-mithuru
 
