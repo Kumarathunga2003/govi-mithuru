@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /tmp/govi-final-build/govi-mithuru/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 50 items
+
+tests/test_api.py::test_health PASSED                                    [  2%]
+tests/test_api.py::test_catalogue_lists PASSED                           [  4%]
+tests/test_api.py::test_prices_endpoint PASSED                           [  6%]
+tests/test_api.py::test_forecast_returns_estimates_with_disclaimer PASSED [  8%]
+tests/test_api.py::test_unknown_market_returns_404 PASSED                [ 10%]
+tests/test_api.py::test_unknown_model_returns_422 PASSED                 [ 12%]
+tests/test_api.py::test_evaluation_endpoint PASSED                       [ 14%]
+tests/test_api.py::test_selling_comparison_ranks_markets PASSED          [ 16%]
+tests/test_api.py::test_selling_comparison_validates_input PASSED        [ 18%]
+tests/test_api.py::test_admin_import_requires_key PASSED                 [ 20%]
+tests/test_api.py::test_admin_import_with_key_updates_data PASSED        [ 22%]
+tests/test_api.py::test_admin_import_rejects_bad_csv PASSED              [ 24%]
+tests/test_api.py::test_import_disabled_without_admin_key PASSED         [ 26%]
+tests/test_api.py::test_import_rejects_out_of_scope_rows[tomato,Dambulla,inf] PASSED [ 28%]
+tests/test_api.py::test_import_rejects_out_of_scope_rows[leeks,Dambulla,200] PASSED [ 30%]
+tests/test_api.py::test_import_rejects_out_of_scope_rows[tomato,Galle,200] PASSED [ 32%]
+tests/test_api.py::test_range_has_one_error_per_day PASSED               [ 34%]
+tests/test_database.py::test_database_initializes_and_lists_empty_catalogue PASSED [ 36%]
+tests/test_database.py::test_valid_csv_import_and_retrieval PASSED       [ 38%]
+tests/test_database.py::test_invalid_csv_rows_rejected[2025-01-01,leeks,Dambulla,100] PASSED [ 40%]
+tests/test_database.py::test_invalid_csv_rows_rejected[2025-01-01,tomato,Galle,100] PASSED [ 42%]
+tests/test_database.py::test_invalid_csv_rows_rejected[not-a-date,tomato,Dambulla,100] PASSED [ 44%]
+tests/test_database.py::test_invalid_csv_rows_rejected[2025-01-01,tomato,Dambulla,-1] PASSED [ 46%]
+tests/test_database.py::test_invalid_csv_rows_rejected[2025-01-01,tomato,Dambulla,inf] PASSED [ 48%]
+tests/test_database.py::test_duplicate_keys_are_upserted PASSED          [ 50%]
+tests/test_forecasting.py::test_features_use_only_past_values PASSED     [ 52%]
+tests/test_forecasting.py::test_feature_row_matches_training_features PASSED [ 54%]
+tests/test_forecasting.py::test_forecast_returns_seven_consecutive_days[naive] PASSED [ 56%]
+tests/test_forecasting.py::test_forecast_returns_seven_consecutive_days[random_forest] PASSED [ 58%]
+tests/test_forecasting.py::test_forecast_returns_seven_consecutive_days[gradient_boosting] PASSED [ 60%]
+tests/test_forecasting.py::test_naive_forecast_repeats_last_price PASSED [ 62%]
+tests/test_forecasting.py::test_evaluation_reports_all_models_and_metrics PASSED [ 64%]
+tests/test_forecasting.py::test_chronological_split_is_last_twenty_percent PASSED [ 66%]
+tests/test_forecasting.py::test_short_series_is_rejected PASSED          [ 68%]
+tests/test_forecasting.py::test_invalid_horizon_is_rejected PASSED       [ 70%]
+tests/test_market_insights.py::test_best_market_and_net_proceeds PASSED  [ 72%]
+tests/test_market_insights.py::test_tie_is_deterministic PASSED          [ 74%]
+tests/test_market_insights.py::test_missing_market_is_not_fabricated PASSED [ 76%]
+tests/test_market_insights.py::test_invalid_market_inputs[0-opts0] PASSED [ 78%]
+tests/test_market_insights.py::test_invalid_market_inputs[10-opts1] PASSED [ 80%]
+tests/test_market_insights.py::test_invalid_market_inputs[10-opts2] PASSED [ 82%]
+tests/test_market_insights.py::test_invalid_market_inputs[10-opts3] PASSED [ 84%]
+tests/test_market_insights.py::test_invalid_market_inputs[10-opts4] PASSED [ 86%]
+tests/test_revenue.py::test_net_proceeds_formula PASSED                  [ 88%]
+tests/test_revenue.py::test_proposal_example_ranks_peliyagoda_first PASSED [ 90%]
+tests/test_revenue.py::test_invalid_inputs_are_rejected[0-100-0] PASSED  [ 92%]
+tests/test_revenue.py::test_invalid_inputs_are_rejected[-5-100-0] PASSED [ 94%]
+tests/test_revenue.py::test_invalid_inputs_are_rejected[10--1-0] PASSED  [ 96%]
+tests/test_revenue.py::test_invalid_inputs_are_rejected[10-100--1] PASSED [ 98%]
+tests/test_revenue.py::test_empty_market_list_is_rejected PASSED         [100%]
+
+============================== 50 passed in 4.03s ==============================

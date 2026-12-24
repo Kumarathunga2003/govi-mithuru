@@ -1,0 +1,10 @@
+digraph GoviMithuru {
+  graph [label="Govi Mithuru — Implemented SQLite Entity Relationship Diagram", labelloc=top, fontsize=20, rankdir=TB, nodesep=0.7, ranksep=0.9];
+  node [shape=box, style="rounded,filled", fillcolor="#eaf4ea", color="#47734b", fontname="Arial", fontsize=12, margin="0.18,0.12"];
+  edge [color="#47734b", fontname="Arial", fontsize=11, arrowsize=0.8];
+  vegetables [label="VEGETABLES\nPK id: INTEGER\nUQ name: TEXT NOT NULL"];
+  markets [label="MARKETS\nPK id: INTEGER\nUQ name: TEXT NOT NULL"];
+  market_prices [label="MARKET_PRICES\nPK id: INTEGER\nprice_date: TEXT NOT NULL\nFK vegetable_id → vegetables.id\nFK market_id → markets.id\nprice_lkr_per_kg: REAL NOT NULL, CHECK >= 0\nUQ (price_date, vegetable_id, market_id)", fillcolor="#f2f6ff", color="#496b9a"];
+  vegetables -> market_prices [label="1 to many"];
+  markets -> market_prices [label="1 to many"];
+}

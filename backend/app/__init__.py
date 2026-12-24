@@ -1,1 +1,1 @@
-"""Vegetable Market Price Forecasting backend package."""
+"""Govi Mithuru backend application package."""

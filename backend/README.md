@@ -73,3 +73,13 @@ pytest -v
 ```
 
 The tests use a temporary database, so they never touch `data/prices.db`.
+
+
+## Root-level Windows command
+
+From the repository root with the virtual environment activated:
+
+```powershell
+$env:PYTHONPATH = "$PWD\backend"
+python -m uvicorn app.main:app --app-dir backend --reload
+```

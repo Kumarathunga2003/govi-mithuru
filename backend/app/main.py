@@ -167,21 +167,22 @@ def selling_comparison(body: ComparisonRequest):
             }
         )
     try:
-        # Use Member 1's recommendation layer, which in turn reuses
-        # revenue.compare_markets() as the single source of proceeds arithmetic.
-        insight = recommend_selling_market(body.quantity_kg, options)
+        # Member 1's decision-support module reuses revenue.compare_markets()
+        # and adds display names, income advantage and advisory wording.
+        result = recommend_selling_market(body.quantity_kg, options)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
 
+    # Preserve the established API fields used by existing clients while
+    # exposing the richer recommendation fields for the dashboard.
     return {
         "vegetable": body.vegetable,
         "quantity_kg": body.quantity_kg,
         "forecast_day": body.forecast_day,
         "model": body.model,
-        # Keep best_market for backward compatibility with existing clients.
-        "best_market": insight["recommended_market"],
-        **insight,
-        "disclaimer": DISCLAIMER,
+        "best_market": result["recommended_market"],
+        **result,
+        "disclaimer": result["advisory"],
     }
 
 
