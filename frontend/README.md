@@ -14,7 +14,7 @@ The frontend is a Streamlit app that calls the FastAPI backend over HTTP. It has
 ## Run
 
 1. Start the backend (see `../backend/README.md`) on port 8000.
-2. In this folder:
+2. In this folder (or from the repository root using `python -m streamlit run frontend/app.py`):
 
 ```bash
 pip install -r requirements.txt
@@ -31,3 +31,6 @@ BACKEND_URL=http://192.168.1.10:8000 streamlit run app.py    # Windows: set BACK
 
 - Every forecast is labelled as an estimate with the disclaimer shown beneath it.
 - The bands are the model's test-set RMSE above and below the forecast. They are rough guides, not statistical confidence intervals.
+
+
+The selling-comparison tab renders the reusable overview from `components/dashboard_overview.py`. Its API response is provided by the backend market-insights integration.

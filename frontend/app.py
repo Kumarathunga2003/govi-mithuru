@@ -10,6 +10,8 @@ import pandas as pd
 import requests
 import streamlit as st
 
+from components.dashboard_overview import render_dashboard_overview
+
 BACKEND_URL = os.environ.get("BACKEND_URL", "http://localhost:8000")
 MODEL_LABELS = {
     "random_forest": "Random Forest",
@@ -144,22 +146,12 @@ with tab_compare:
         }
         try:
             result = api_post("/api/selling-comparison", payload)
-            st.success(f"Highest estimated net return: **{result['best_market']}**")
-            for col, row in zip(st.columns(len(result["comparison"])), result["comparison"]):
-                best = "win" if row["market"] == result["best_market"] else ""
-                col.markdown(f"<div class='bill {best}'>{row['market']}<b>LKR {row['net_lkr']:,.0f}</b>"
-                             f"Price {row['predicted_price_lkr_per_kg']:,.0f}/kg<br>"
-                             f"Transport {row['transport_lkr']:,.0f}</div>", unsafe_allow_html=True)
-            table = pd.DataFrame(result["comparison"]).rename(columns={
-                "market": "Market",
-                "predicted_price_lkr_per_kg": "Predicted LKR/kg",
-                "gross_lkr": "Gross (LKR)",
-                "transport_lkr": "Transport (LKR)",
-                "net_lkr": "Net (LKR)",
-            })
-            st.dataframe(table, hide_index=True, width="stretch")
-            st.caption("Net = quantity x predicted price - transport cost. "
-                       "Assumes all produce sells at the predicted price; excludes spoilage and handling.")
+            render_dashboard_overview(result, vegetable=veg)
+            st.caption(
+                "Net proceeds = harvest quantity × predicted price − transport cost. "
+                "The estimate assumes all produce sells at the predicted price and "
+                "does not include every possible handling, spoilage or market cost."
+            )
         except requests.HTTPError as exc:
             st.error(f"Comparison failed: {exc.response.json().get('detail', exc)}")
 

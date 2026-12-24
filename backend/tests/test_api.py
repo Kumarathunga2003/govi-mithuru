@@ -77,7 +77,15 @@ def test_selling_comparison_ranks_markets(client):
     }
     body = client.post("/api/selling-comparison", json=payload).json()
     assert body["best_market"] in {"Dambulla", "Peliyagoda", "Nuwara Eliya"}
+    assert body["recommended_market"] == body["best_market"]
+    assert body["recommended_market_display"] in {
+        "Dambulla", "Peliyagoda/Manning", "Nuwara Eliya"
+    }
+    assert body["expected_net_lkr"] >= 0
+    assert body["advisory"] == body["disclaimer"]
+    assert "income_advantage_lkr" in body
     assert len(body["comparison"]) == 3
+    assert all("market_display" in row for row in body["comparison"])
     nets = [row["net_lkr"] for row in body["comparison"]]
     assert nets == sorted(nets, reverse=True)
 

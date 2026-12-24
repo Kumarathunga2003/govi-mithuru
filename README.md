@@ -106,7 +106,7 @@ Or from `backend/`:
 python -m pytest -v
 ```
 
-Record the actual output and environment in `Documents/06_Testing_Documentation.md`. Do not claim tests passed unless they were run.
+Record the actual output and environment in `Documents/06_Testing_Documentation.docx`. Do not claim tests passed unless they were run.
 
 ## Configuration
 
@@ -140,14 +140,14 @@ Confirm the official spelling of each member's name against the team's approved 
 
 - Backend setup: `backend/README.md`
 - Frontend setup: `frontend/README.md`
-- API reference: `Documents/05_API_Documentation.md`
-- Testing instructions: `Documents/06_Testing_Documentation.md`
+- API reference: `Documents/05_API_Documentation.docx`
+- Testing instructions: `Documents/06_Testing_Documentation.docx`
 - Seven-member Git workflow: `TEAM_MEMBER_TASK_GUIDES.md`
 
 
 ## Submission documents
 
-All submission documentation is stored in [`Documents/`](Documents/). Start with [`Documents/00_Submission_Checklist.md`](Documents/00_Submission_Checklist.md), which maps the files to the final-submission guidelines. The mandatory implemented database ER diagram is [`Documents/04_er_diagram.png`](Documents/04_er_diagram.png); original report diagrams are retained in [`Documents/diagrams/`](Documents/diagrams/).
+All submission documentation is stored in [`Documents/`](Documents/). Start with [`Documents/00_Submission_Checklist.docx`](Documents/00_Submission_Checklist.docx), which maps the files to the final-submission guidelines. The mandatory implemented database ER diagram is [`Documents/04_ER_Diagram.docx`](Documents/04_ER_Diagram.docx); original report diagrams are retained in [`Documents/diagrams/`](Documents/diagrams/).
 
 **Main GitHub repository:** https://github.com/Kumarathunga2003/govi-mithuru
 
