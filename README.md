@@ -65,6 +65,7 @@ The guidelines ask for separate frontend and backend repositories plus a main re
 | 4 | Thisul Dilmith |
 | 5 | Chathula Godage |
 | 6 | Lakshitha Buhanayake |
+| 7 | M.T.S Amaan |
 
 ## Licence and data use
 
